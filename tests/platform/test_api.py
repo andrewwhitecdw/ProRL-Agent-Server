@@ -139,7 +139,7 @@ def test_dashboard_has_no_submit_or_templates(topology_with_results: Path) -> No
     really want to check is that those URLs are not JSON API endpoints.
     """
     with _client(topology_with_results) as client:
-        for path in ("/api/templates", "/api/models"):
+        for path in ("/api/templates", "/api/submit"):
             resp = client.get(path)
             content_type = resp.headers.get("content-type", "")
             assert "application/json" not in content_type, (
