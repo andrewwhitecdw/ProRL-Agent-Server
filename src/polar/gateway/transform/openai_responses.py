@@ -67,11 +67,15 @@ class ResponsesStreamState:
 
         usage = chunk.get("usage")
         if isinstance(usage, dict):
-            self.usage["input_tokens"] = usage.get("prompt_tokens", self.usage["input_tokens"])
-            self.usage["output_tokens"] = usage.get(
-                "completion_tokens", self.usage["output_tokens"]
-            )
-            self.usage["total_tokens"] = usage.get("total_tokens", self.usage["total_tokens"])
+            mapping = {
+                "input_tokens": "prompt_tokens",
+                "output_tokens": "completion_tokens",
+                "total_tokens": "total_tokens",
+            }
+            for our_key, upstream_key in mapping.items():
+                value = usage.get(upstream_key)
+                if isinstance(value, int):
+                    self.usage[our_key] = max(self.usage[our_key], value)
 
         choices = chunk.get("choices", [])
         if not choices:
