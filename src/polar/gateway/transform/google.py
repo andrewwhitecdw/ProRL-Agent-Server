@@ -102,6 +102,19 @@ class _GoogleStreamState:
             self._finish_reason = current_finish_reason
 
         if parts:
+            if self._tool_calls and not self._emitted_tool_calls:
+                tool_parts = [
+                    self._transformer._tool_call_part(
+                        name=state.name,
+                        arguments=state.arguments,
+                        call_id=state.call_id,
+                    )
+                    for _, state in sorted(self._tool_calls.items())
+                    if state.name
+                ]
+                if tool_parts:
+                    parts.extend(tool_parts)
+                    self._emitted_tool_calls = True
             if current_finish_reason:
                 self._emitted_finish_reason = True
             return [
