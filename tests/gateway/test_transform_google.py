@@ -355,7 +355,7 @@ def test_google_response_maps_openai_content_tools_finish_and_usage_back() -> No
                 "content": {
                     "parts": [
                         {"text": "There are two."},
-                        {"inline_data": {"mime_type": "image/png", "data": IMAGE_B64}},
+                        {"inlineData": {"mimeType": "image/png", "data": IMAGE_B64}},
                         {
                             "functionCall": {
                                 "name": "write_answer",
